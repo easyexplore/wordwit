@@ -2384,7 +2384,16 @@ function startGameClock(){ if(!timerStarted){ startTime=Date.now(); timerStarted
 let attempts = 0;
 let resultSaved = false;
 let puzzleCompleted = false;
-const getMemberProfile = () => { try { return JSON.parse(localStorage.getItem("wordwitMemberProfile") || "null"); } catch(e) { return null; } };
+const getMemberProfile = () => {
+  try {
+    const saved = JSON.parse(localStorage.getItem("wordwitMemberProfile") || "null");
+    if (saved && saved.name && saved.email) return saved;
+  } catch(e) {}
+  // Backward compatibility with the earlier WordWit profile, which saved the
+  // display name under wordwitPlayerName. Do not invent or guess an email.
+  const legacyName = (localStorage.getItem("wordwitPlayerName") || "").trim();
+  return legacyName ? {name: legacyName, email: "", legacy: true} : null;
+};
 const isRegisteredProfile = () => { const p=getMemberProfile(); return !!(p && p.email && p.name); };
 const requireRegisteredProfile = () => { if(isRegisteredProfile()) return true; $("subscriptionStatus").textContent="Please create your free profile with a valid email address before playing."; $("subscriptionCard").scrollIntoView({behavior:"smooth",block:"center"}); $("subscriberEmail").focus(); return false; };
 const completionKey = () => "wordwitCompleted:"+activePuzzle.date+":"+(getMemberProfile()?.email||"guest").trim().toLowerCase();
@@ -2658,30 +2667,52 @@ async function loadPlayerStats(){
   if(!url.startsWith("https://script.google.com/")) return;
   const member=getMemberProfile();
   const playerName=member?.name || "";
+
+  // Restore the saved member details into the registration fields on every visit.
+  if(member?.name && $("nickname")) $("nickname").value=member.name;
+  if(member?.email && $("subscriberEmail")) $("subscriberEmail").value=member.email;
+  if(member?.whatsapp && $("subscriberWhatsApp")) $("subscriberWhatsApp").value=member.whatsapp;
+
   let playerEmailHash="";
-  if(member?.email && window.crypto?.subtle){
-    const digest=await window.crypto.subtle.digest("SHA-256",new TextEncoder().encode(member.email.trim().toLowerCase()));
-    playerEmailHash=Array.from(new Uint8Array(digest)).map(b=>b.toString(16).padStart(2,"0")).join("");
+  try {
+    if(member?.email && window.crypto?.subtle){
+      const digest=await window.crypto.subtle.digest("SHA-256",new TextEncoder().encode(member.email.trim().toLowerCase()));
+      playerEmailHash=Array.from(new Uint8Array(digest)).map(b=>b.toString(16).padStart(2,"0")).join("");
+    }
+  } catch(err) {
+    console.error("WordWit: could not prepare the member lookup hash",err);
+    $("subscriptionStatus").textContent="Your saved profile was found, but your scorecard could not be verified in this browser. Please use a current browser over HTTPS.";
+    return;
   }
+
   const callbackName="wordwitStatsCallback";
   window[callbackName]=data=>{
     try{
       renderAnnualCelebration(data.annualWinners2026 || []);
       const p=data.player||{};
-      if(member){
+      if(member?.email){
         $("wwMemberName").textContent=member.name;
         $("wwMemberHint").textContent="Your personal progress at a glance.";
         $("wwMemberRank").textContent=p.rank ? "#"+p.rank : "—";
         $("wwMemberGames").textContent=Number(p.gamesCompleted||0).toLocaleString("en-IN");
         $("wwMemberWins").textContent=Number(p.wins||0).toLocaleString("en-IN");
         $("wwMemberPoints").textContent=Number(p.totalPoints||0).toLocaleString("en-IN");
+        $("subscriptionStatus").textContent="Welcome back, "+member.name+". Your saved WordWit profile has been loaded.";
+      } else if(member?.name) {
+        $("wwMemberName").textContent=member.name;
+        $("wwMemberHint").textContent="Your earlier display name was restored. Add your email once to link your player history.";
+        $("wwMemberRank").textContent="—"; $("wwMemberGames").textContent="0"; $("wwMemberWins").textContent="0"; $("wwMemberPoints").textContent="0";
+        $("subscriptionStatus").textContent="We restored your earlier WordWit name. Enter your email and create your free profile to link your results.";
       } else {
         $("wwMemberName").textContent="Your place in the WordWit community";
         $("wwMemberHint").textContent="Register free with your email to see your rank, games and daily wins.";
         $("wwMemberRank").textContent="—"; $("wwMemberGames").textContent="0"; $("wwMemberWins").textContent="0"; $("wwMemberPoints").textContent="0";
+        $("subscriptionStatus").textContent="Create your free profile to join the daily challenge and track your progress.";
       }
-      $("subscriptionStatus").textContent=member ? "Your profile is saved on this device. Welcome back, "+member.name+"." : "Create your free profile to join the daily challenge and track your progress.";
-    }catch(err){ $("subscriptionStatus").textContent="Your player profile is temporarily unavailable."; }
+    }catch(err){
+      console.error("WordWit scorecard rendering failed:",err);
+      $("subscriptionStatus").textContent="Your player profile is temporarily unavailable.";
+    }
     delete window[callbackName];
   };
   const script=document.createElement("script");
@@ -2749,6 +2780,9 @@ $("subscribeButton").addEventListener("click",subscribeToWordWit);
 $("unsubscribeButton").addEventListener("click",unsubscribeFromWordWit);
 renderAnnualCelebration();
 render();
+// Restore the returning member and fetch the personal scorecard on initial page load.
+// The previous version only called this after registration or game completion.
+loadPlayerStats();
 // If the page stays open overnight, refresh automatically at the next 06:00 IST release.
 (function scheduleDailyRefresh(){
   const p=indiaParts();
