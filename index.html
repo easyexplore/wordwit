@@ -2304,11 +2304,8 @@ const todayISO = wordwitDate;
 
 // The annual winners banner runs for the first seven days of 2027.
 // From 8 January onward, it is replaced by a compact daily motivational quote.
-const ANNUAL_WINNERS_2026 = [
-  { rank: "2026 Champion", name: "ADD CHAMPION NAME", medal: "🥇" },
-  { rank: "Runner-up", name: "ADD RUNNER-UP NAME", medal: "🥈" },
-  { rank: "Third place", name: "ADD THIRD-PLACE NAME", medal: "🥉" }
-];
+let ANNUAL_WINNERS_2026 = [];
+let annualWinnersLoaded = false;
 const WORDWIT_QUOTES = [
   "Greatness is built one small, consistent effort at a time.",
   "Patience turns practice into progress; consistency turns progress into achievement.",
@@ -2319,7 +2316,8 @@ const WORDWIT_QUOTES = [
   "Persistence is continuing with purpose, even when progress feels slow.",
   "Every challenge solved makes the next one easier. Keep going."
 ];
-function renderAnnualCelebration(){
+function renderAnnualCelebration(winners){
+  if (Array.isArray(winners)) { ANNUAL_WINNERS_2026 = winners.slice(0, 3); annualWinnersLoaded = true; }
   const today = todayISO();
   const honour = $("ww2026Honour");
   const quoteBox = $("wwMotivationQuote");
@@ -2327,13 +2325,24 @@ function renderAnnualCelebration(){
   if (today >= "2027-01-01" && today <= "2027-01-07") {
     honour.style.display = "block";
     quoteBox.style.display = "none";
-    $("ww2026Winners").replaceChildren(...ANNUAL_WINNERS_2026.map(w => {
+    const container = $("ww2026Winners");
+    if (!ANNUAL_WINNERS_2026.length) {
+      container.textContent = annualWinnersLoaded
+        ? "No completed 2026 results found in the WordWit results database."
+        : "Loading the 2026 champions…";
+      return;
+    }
+    const medals = ["🥇", "🥈", "🥉"];
+    container.replaceChildren(...ANNUAL_WINNERS_2026.map((w, i) => {
       const card = document.createElement("div"); card.className = "ww-winner";
-      const medal = document.createElement("span"); medal.className = "ww-medal"; medal.textContent = w.medal;
+      const medal = document.createElement("span"); medal.className = "ww-medal"; medal.textContent = medals[i];
       const details = document.createElement("span");
-      const rank = document.createElement("span"); rank.className = "ww-winner-rank"; rank.textContent = w.rank;
-      const name = document.createElement("span"); name.className = "ww-winner-name"; name.textContent = w.name;
-      details.append(rank, name); card.append(medal, details); return card;
+      const rank = document.createElement("span"); rank.className = "ww-winner-rank";
+      rank.textContent = ["2026 Champion", "Runner-up", "Third place"][i];
+      const name = document.createElement("span"); name.className = "ww-winner-name"; name.textContent = w.playerName || "—";
+      const score = document.createElement("span"); score.className = "ww-winner-rank";
+      score.textContent = Number(w.totalPoints || 0).toLocaleString("en-IN") + " points · " + Number(w.gamesCompleted || 0) + " games";
+      details.append(rank, name, score); card.append(medal, details); return card;
     }));
   } else if (today >= "2027-01-08") {
     honour.style.display = "none";
@@ -2636,6 +2645,7 @@ function loadPlayerStats(){
   const callbackName="wordwitStatsCallback";
   window[callbackName]=data=>{
     try{
+      renderAnnualCelebration(data.annualWinners2026 || []);
       $("yesterdayWinner").textContent=data.yesterdayWinner?.playerName || "No winner yet";
       $("yesterdayWinnerTime").textContent=data.yesterdayWinner
         ? (data.yesterdayWinner.score+" points · "+data.yesterdayWinner.elapsedSeconds+" sec · "+data.yesterdayWinner.wordsRevealed+" word reveals · "+data.yesterdayWinner.cluesRevealed+" clues")
@@ -2663,7 +2673,7 @@ function loadPlayerStats(){
   };
   const script=document.createElement("script");
   script.src=url+"?action=stats&callback="+callbackName+"&puzzleDate="+encodeURIComponent(activePuzzle.date)+"&playerName="+encodeURIComponent(playerName)+"&_="+Date.now();
-  script.onerror=()=>{$("statsStatus").textContent="Scorecard temporarily unavailable. Your game can still be played.";delete window[callbackName];};
+  script.onerror=()=>{$("statsStatus").textContent="Scorecard temporarily unavailable. Your game can still be played."; if (todayISO() >= "2027-01-01" && todayISO() <= "2027-01-07") $("ww2026Winners").textContent="Champions could not be loaded. Please refresh shortly."; delete window[callbackName];};
   document.body.appendChild(script);
 }
 function escapeHtml(value){
