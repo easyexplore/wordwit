@@ -2690,19 +2690,18 @@ async function loadPlayerStats(){
     try{
       renderAnnualCelebration(data.annualWinners2026 || []);
       const p=data.player||{};
-      if(member?.email){
+      if(member?.name){
         $("wwMemberName").textContent=member.name;
-        $("wwMemberHint").textContent="Your personal progress at a glance.";
+        $("wwMemberHint").textContent=member?.email
+          ? "Your personal progress at a glance."
+          : "Your earlier WordWit history has been matched by display name. Add your email to complete your new profile.";
         $("wwMemberRank").textContent=p.rank ? "#"+p.rank : "—";
         $("wwMemberGames").textContent=Number(p.gamesCompleted||0).toLocaleString("en-IN");
         $("wwMemberWins").textContent=Number(p.wins||0).toLocaleString("en-IN");
         $("wwMemberPoints").textContent=Number(p.totalPoints||0).toLocaleString("en-IN");
-        $("subscriptionStatus").textContent="Welcome back, "+member.name+". Your saved WordWit profile has been loaded.";
-      } else if(member?.name) {
-        $("wwMemberName").textContent=member.name;
-        $("wwMemberHint").textContent="Your earlier display name was restored. Add your email once to link your player history.";
-        $("wwMemberRank").textContent="—"; $("wwMemberGames").textContent="0"; $("wwMemberWins").textContent="0"; $("wwMemberPoints").textContent="0";
-        $("subscriptionStatus").textContent="We restored your earlier WordWit name. Enter your email and create your free profile to link your results.";
+        $("subscriptionStatus").textContent=member?.email
+          ? "Welcome back, "+member.name+". Your saved WordWit profile has been loaded."
+          : "Welcome back, "+member.name+". Your previous leaderboard history has been restored. Add your email to complete your profile.";
       } else {
         $("wwMemberName").textContent="Your place in the WordWit community";
         $("wwMemberHint").textContent="Register free with your email to see your rank, games and daily wins.";
