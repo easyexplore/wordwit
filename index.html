@@ -98,6 +98,26 @@ h1{font-size:clamp(30px,5vw,46px);line-height:1.08;letter-spacing:-1.5px;margin:
 .ww-quote-mark{color:#b17b12;font-size:17px;font-weight:900;margin-right:5px}
 @media(max-width:520px){.ww-honour{padding:9px 10px}.ww-winners{gap:5px}.ww-winner{padding:6px 5px;gap:4px}.ww-winner-name{font-size:10px}.ww-medal{font-size:14px}.ww-honour-sub{display:none}}
 
+
+/* WordWit member-first premium refresh */
+.ww-honour{max-width:900px;margin:0 auto 14px;padding:14px 16px;border:1px solid #ead9ae;border-radius:18px;background:linear-gradient(120deg,#fff9e9,#fffdf8);color:#49370c;box-shadow:0 8px 24px rgba(98,73,18,.07)}
+.ww-honour-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.ww-honour-title{font-size:14px;font-weight:900;color:#6d4b06;letter-spacing:-.2px}.ww-honour-sub{font-size:10px;color:#806b3c;font-weight:700}
+.ww-winners{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ww-winner{display:flex;align-items:center;gap:8px;min-width:0;padding:8px 9px;border:1px solid #efe2bd;border-radius:11px;background:rgba(255,255,255,.82)}
+.ww-medal{font-size:20px;flex:0 0 auto}.ww-winner-name{font-size:11px;font-weight:850;overflow-wrap:anywhere;color:#49370c}.ww-winner-rank{font-size:9px;color:#8a754a;display:block;font-weight:700}
+.ww-member-standing{margin-top:10px;padding:10px 11px;border-radius:12px;background:#14243b;color:white;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ww-member-copy{min-width:140px;display:flex;flex-direction:column;gap:2px}.ww-member-kicker{font-size:9px;letter-spacing:1.2px;color:#f6c453;font-weight:850}.ww-member-copy strong{font-size:12px}.ww-member-copy span:last-child{font-size:10px;color:#c8d3e1}
+.ww-member-metrics{display:grid;grid-template-columns:repeat(4,minmax(48px,1fr));gap:7px}.ww-member-metrics>div{text-align:center;min-width:0}.ww-member-metrics strong{display:block;font-size:16px;line-height:1.2;color:#fff}.ww-member-metrics span{display:block;font-size:8px;letter-spacing:.6px;color:#c8d3e1;font-weight:750;margin-top:3px}
+.ww-register{background:#fff;border:1px solid #dce3eb;border-radius:19px;padding:18px 20px;margin:0 0 17px;box-shadow:0 10px 28px rgba(20,36,59,.06)}
+.ww-register-intro{display:flex;gap:12px;align-items:flex-start;margin-bottom:13px}.ww-register-icon{width:34px;height:34px;border-radius:11px;background:#fff4d7;color:#93670a;display:grid;place-items:center;font-size:19px;flex:0 0 auto}
+.ww-register-eyebrow{font-size:9px;letter-spacing:1.4px;font-weight:900;color:#9a6b08}.ww-register h2{font-size:19px;line-height:1.2;margin:2px 0 4px;color:#14243b}.ww-register p{font-size:12px;color:#66758a;margin:0;max-width:620px}
+.ww-register-fields{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:10px}.ww-register-fields label{font-size:11px;font-weight:800;color:#31445b}.ww-register-fields label>span{font-size:9px;color:#a16d0b;margin-left:4px;text-transform:uppercase}.ww-register-fields label small{font-size:9px;color:#7b8796;margin-left:4px;font-weight:600}
+.ww-register-fields .nickname{display:block;margin-top:5px;width:100%;padding:10px 11px;border:1px solid #dce3eb;border-radius:10px;background:#fbfcfe;font-size:13px;outline:none}.ww-register-fields .nickname:focus{border-color:#9aaec7;box-shadow:0 0 0 3px rgba(32,57,86,.08)}
+.ww-consent{display:flex;gap:8px;align-items:flex-start;font-size:10px;line-height:1.45;color:#66758a;margin:11px 0}.ww-consent input{margin:2px 0 0;flex:0 0 auto}
+.ww-register-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.ww-register-actions button{font-size:12px;padding:9px 14px}.ww-register-actions #subscriptionStatus{font-size:10px;color:#66758a;flex:1 1 190px}.ww-privacy-note{font-size:9px;color:#8a96a5;margin-top:8px}
+@media(max-width:620px){.ww-honour{padding:11px}.ww-honour-head{align-items:flex-start;flex-direction:column;gap:2px}.ww-winners{gap:5px}.ww-winner{padding:7px 5px;gap:4px;align-items:flex-start}.ww-medal{font-size:16px}.ww-winner-name{font-size:9px}.ww-winner-rank{font-size:8px}.ww-member-standing{align-items:stretch;flex-direction:column}.ww-member-metrics{grid-template-columns:repeat(4,1fr)}.ww-register{padding:14px}.ww-register-fields{grid-template-columns:1fr}.ww-register-actions button{flex:1}.ww-register-actions #subscriptionStatus{flex-basis:100%}}
+
 </style>
 </head>
 <body>
@@ -116,6 +136,15 @@ h1{font-size:clamp(30px,5vw,46px);line-height:1.08;letter-spacing:-1.5px;margin:
     </div>
     <div class="ww-winners" id="ww2026Winners"></div>
   </section>
+  <div class="ww-member-standing" id="wwMemberStanding">
+    <div class="ww-member-copy"><span class="ww-member-kicker">YOUR WORDWIT JOURNEY</span><strong id="wwMemberName">Register to see your standing</strong><span id="wwMemberHint">Your progress, rank and daily wins will appear here.</span></div>
+    <div class="ww-member-metrics">
+      <div><strong id="wwMemberRank">—</strong><span>POSITION</span></div>
+      <div><strong id="wwMemberGames">0</strong><span>GAMES</span></div>
+      <div><strong id="wwMemberWins">0</strong><span>DAILY WINS</span></div>
+      <div><strong id="wwMemberPoints">0</strong><span>POINTS</span></div>
+    </div>
+  </div>
   <div class="ww-quote" id="wwMotivationQuote" aria-live="polite">
     <span class="ww-quote-mark">“</span><span id="wwQuoteText"></span>
   </div>
@@ -124,25 +153,21 @@ h1{font-size:clamp(30px,5vw,46px);line-height:1.08;letter-spacing:-1.5px;margin:
     <h1>Ready to jumble your brain?</h1>
     <p class="sub">Unscramble four words, collect the shuffled letters and solve the final word.</p>
   </section>
-  <section class="panel" id="playerDashboard" style="margin-bottom:16px">
-    <div class="panel-head">
-      <div><div class="date-label" id="welcomeMessage">Welcome to WordWit!</div><div class="small-muted">Your WordWit progress</div></div>
-      <div class="status">PLAYER SCORECARD</div>
+  <section class="ww-register" id="subscriptionCard">
+    <div class="ww-register-intro">
+      <span class="ww-register-icon">✦</span>
+      <div><div class="ww-register-eyebrow">YOUR WORDWIT MEMBERSHIP</div><h2>Make every puzzle count.</h2><p>Register free to save your progress, track your position and receive WordWit news, challenges and rewards updates.</p></div>
     </div>
-    <div class="content">
-      <div class="dashboard-grid">
-        <div class="stat-card"><div class="stat-label">Yesterday's winner</div><div class="stat-value" id="yesterdayWinner">Loading…</div><div class="stat-sub" id="yesterdayWinnerTime">Highest adjusted score</div></div>
-        <div class="stat-card"><div class="stat-label">Your total points</div><div class="stat-value" id="totalPoints">—</div><div class="stat-sub">Cumulative score</div></div>
-        <div class="stat-card"><div class="stat-label">Games completed</div><div class="stat-value" id="gamesCompleted">—</div><div class="stat-sub">Completed puzzles</div></div>
-        <div class="stat-card"><div class="stat-label">Personal best</div><div class="stat-value" id="personalBest">—</div><div class="stat-sub">Highest final score</div></div>
-      </div>
-      <div class="small-muted" id="statsStatus" style="margin-top:10px">Your scorecard updates after each completed game.</div>
+    <div class="ww-register-fields">
+      <label>Display name <span>Required</span><input class="nickname" id="nickname" maxlength="60" placeholder="How should we call you?" autocomplete="name"></label>
+      <label>Email address <span>Required</span><input class="nickname" id="subscriberEmail" type="email" maxlength="120" placeholder="you@example.com" autocomplete="email" required></label>
+      <label>WhatsApp number <small>Optional</small><input class="nickname" id="subscriberWhatsApp" type="tel" maxlength="20" placeholder="+91 …" autocomplete="tel"></label>
     </div>
+    <label class="ww-consent"><input type="checkbox" id="subscriptionConsent"><span>Yes, send me WordWit newsletters, new challenge announcements and rewards or promotional updates by email/WhatsApp. I can unsubscribe at any time. (Optional)</span></label>
+    <div class="ww-register-actions"><button class="primary" type="button" id="subscribeButton">Create my free profile</button><button class="secondary" type="button" id="unsubscribeButton">Unsubscribe from updates</button><span id="subscriptionStatus" aria-live="polite">Email is required for your player profile. WhatsApp is optional.</span></div>
+    <div class="ww-privacy-note">Your email identifies your player profile and game history. Promotional messages are sent only if you opt in.</div>
   </section>
-  <section class="panel" id="leaderboardPanel" style="margin-bottom:16px">
-    <div class="panel-head"><div><div class="date-label">WordWit leaderboard</div><div class="small-muted">Top 2 champions · plus your own position</div></div><div class="status">ALL-TIME</div></div>
-    <div class="content" id="leaderboardContent"><div class="small-muted">Loading leaderboard…</div></div>
-  </section>
+
 
   <section class="panel" id="yesterdayPanel" style="display:none;margin-bottom:8px">
     <div class="panel-head" style="padding:8px 12px;min-height:0">
@@ -193,24 +218,9 @@ h1{font-size:clamp(30px,5vw,46px);line-height:1.08;letter-spacing:-1.5px;margin:
 
   <section class="below">
     <div class="info-card">
-      <h3>🏆 Player details</h3>
-      <p>Enter a display name to save your result and track your daily participation. You can play without subscribing or sharing contact details.</p>
-      <input class="nickname" id="nickname" maxlength="60" placeholder="Your display name (required for leaderboard)" autocomplete="name">
-    </div>
-    <div class="info-card" id="subscriptionCard">
-      <h3>🎁 Join WordWit Rewards — Free Registration</h3>
-      <p><strong>Play. Earn. Unlock rewards.</strong> Register to build your WordWit player profile and be ready for ZenPoints rewards. The planned programme will let members accumulate points through daily play and achievements, then redeem them for selected digital and physical rewards. Rewards activation and redemption details will be announced to registered members.</p>
-      <p style="margin-top:8px">Enter your email or WhatsApp number (or both) to register your interest and receive your member updates. Registration is free; you can still play without registering.</p>
-      <input class="nickname" id="subscriberEmail" type="email" maxlength="120" placeholder="Email address (optional)" autocomplete="email" style="margin-bottom:8px">
-      <input class="nickname" id="subscriberWhatsApp" type="tel" maxlength="20" placeholder="WhatsApp number with country code (optional)" autocomplete="tel" style="margin-bottom:8px">
-      <label style="display:flex;gap:9px;align-items:flex-start;font-size:12px;line-height:1.45;margin:8px 0 12px"><input type="checkbox" id="subscriptionConsent" style="margin-top:2px"><span>I agree to receive WordWit membership, ZenPoints programme, reward and game updates through the contact method(s) entered above. I understand that I can unsubscribe at any time.</span></label>
-      <div class="action-row"><button class="primary" type="button" id="subscribeButton">Register free</button><button class="secondary" type="button" id="unsubscribeButton">Unsubscribe</button></div>
-      <div class="small-muted" id="subscriptionStatus" aria-live="polite" style="margin-top:9px">Free registration is optional. Registered members will receive updates about the ZenPoints rewards launch.</div>
-    </div>
-    <div class="info-card">
       <h3>📣 Challenge a friend</h3>
-      <p>Share today's puzzle and see who can solve it first.</p>
-      <div class="action-row"><button class="secondary" id="shareButton">Share puzzle</button></div>
+      <p>Share today's puzzle and invite someone to build a daily solving habit with you.</p>
+      <div class="action-row"><button class="secondary" id="shareButton">Share today's puzzle</button></div>
     </div>
   </section>
   <div class="footer">WordWit · A daily dose of word intelligence · Original puzzle concept</div>
@@ -2369,12 +2379,17 @@ const solved = new Set();
 const revealedClues = new Set();
 const revealedWords = new Set();
 let startTime = Date.now();
+let timerStarted = false;
+function startGameClock(){ if(!timerStarted){ startTime=Date.now(); timerStarted=true; } }
 let attempts = 0;
 let resultSaved = false;
 let puzzleCompleted = false;
-const completionKey = () => "wordwitCompleted:"+activePuzzle.date+":"+(localStorage.getItem("wordwitPlayerName")||"guest").trim().toLowerCase();
-const clueStorageKey = () => "wordwitClues:"+activePuzzle.date+":"+(localStorage.getItem("wordwitPlayerName")||"guest").trim().toLowerCase();
-const wordRevealStorageKey = () => "wordwitWordsRevealed:"+activePuzzle.date+":"+(localStorage.getItem("wordwitPlayerName")||"guest").trim().toLowerCase();
+const getMemberProfile = () => { try { return JSON.parse(localStorage.getItem("wordwitMemberProfile") || "null"); } catch(e) { return null; } };
+const isRegisteredProfile = () => { const p=getMemberProfile(); return !!(p && p.email && p.name); };
+const requireRegisteredProfile = () => { if(isRegisteredProfile()) return true; $("subscriptionStatus").textContent="Please create your free profile with a valid email address before playing."; $("subscriptionCard").scrollIntoView({behavior:"smooth",block:"center"}); $("subscriberEmail").focus(); return false; };
+const completionKey = () => "wordwitCompleted:"+activePuzzle.date+":"+(getMemberProfile()?.email||"guest").trim().toLowerCase();
+const clueStorageKey = () => "wordwitClues:"+activePuzzle.date+":"+(getMemberProfile()?.email||"guest").trim().toLowerCase();
+const wordRevealStorageKey = () => "wordwitWordsRevealed:"+activePuzzle.date+":"+(getMemberProfile()?.email||"guest").trim().toLowerCase();
 
 function loadRevealedClues(){
   revealedClues.clear();
@@ -2391,6 +2406,8 @@ function updateCluePenalty(){
   $("cluePenaltyStatus").textContent="Clues revealed: "+revealedClues.size+" of 5 · Deduction: "+cluePenaltyPoints()+" points · Words revealed: "+revealedWords.size+" of 4";
 }
 function revealClue(id){
+  if(!requireRegisteredProfile()) return;
+  startGameClock();
   const key=String(id);
   if(revealedClues.has(key))return;
   if(key!=="final" && solved.has(Number(key)))return;
@@ -2427,8 +2444,9 @@ function restoreClueButtons(){
 function revealWord(i){
   if(puzzleCompleted || solved.has(i))return;
   if(!confirm("Reveal the correct word? This deducts 90% of this word's 150-point allocation (you retain 15 points). Revealing all four words makes you ineligible for the daily winner."))return;
-  const playerName=$("nickname").value.trim();
-  if(!playerName){$("finalFeedback").textContent="Please enter your name in Player details first.";$("finalFeedback").className="feedback error";$("nickname").focus();return;}
+  if(!requireRegisteredProfile()) return;
+  startGameClock();
+  const playerName=getMemberProfile().name;
   localStorage.setItem("wordwitPlayerName",playerName);
   revealedWords.add(i); solved.add(i); saveRevealedClues();
   const w=activePuzzle.words[i];
@@ -2443,8 +2461,9 @@ function revealWord(i){
 }
 function revealFinalAnswer(){
   if(puzzleCompleted || solved.size!==4)return;
-  const playerName=$("nickname").value.trim();
-  if(!playerName){$("finalFeedback").textContent="Please enter your name in Player details before completing the puzzle.";$("finalFeedback").className="feedback error";$("nickname").focus();return;}
+  if(!requireRegisteredProfile()) return;
+  startGameClock();
+  const playerName=getMemberProfile().name;
   if(!confirm("Reveal the final answer? You will retain only 5 of the 100 final-answer points. Your puzzle will be completed."))return;
   completePuzzle(playerName,true);
 }
@@ -2490,16 +2509,11 @@ function render(){
     $("clueBtn"+i).addEventListener("click",()=>revealClue(i));
     $("revealWord"+i).addEventListener("click",()=>revealWord(i));
   });
-  $("nickname").value=localStorage.getItem("wordwitPlayerName")||"";
-  $("welcomeMessage").textContent=$("nickname").value ? "Welcome back, "+$("nickname").value+"!" : "Welcome to WordWit!";
-  $("nickname").onchange=e=>{
-    localStorage.setItem("wordwitPlayerName",e.target.value.trim());
-    $("welcomeMessage").textContent=e.target.value.trim() ? "Welcome back, "+e.target.value.trim()+"!" : "Welcome to WordWit!";
-    loadRevealedClues(); restoreClueButtons(); loadPlayerStats();
-  };
-  $("nickname").oninput=e=>{
-    $("welcomeMessage").textContent=e.target.value.trim() ? "Welcome, "+e.target.value.trim()+"!" : "Welcome to WordWit!";
-  };
+  const savedMember=getMemberProfile();
+  $("nickname").value=savedMember?.name || localStorage.getItem("wordwitPlayerName") || "";
+  $("subscriberEmail").value=savedMember?.email || "";
+  $("subscriberWhatsApp").value=savedMember?.whatsapp || "";
+  $("nickname").oninput=()=>{};
   loadRevealedClues();
   restoreClueButtons();
   revealedWords.forEach(i=>{ if(i>=0&&i<4){ solved.add(i); const w=activePuzzle.words[i]; $("card"+i).classList.add("solved"); $("entry"+i).disabled=true; $("check"+i).disabled=true; $("check"+i).textContent="REVEALED"; $("revealWord"+i).disabled=true; $("revealWord"+i).textContent="Word revealed"; $("clueBtn"+i).disabled=true; $("clueBtn"+i).textContent="Word revealed"; $("feedback"+i).textContent="The answer is "+w.answer+"."; $("feedback"+i).className="word-feedback error"; $("tiles"+i).innerHTML=w.answer.split("").map((ch,index)=>`<span class="letter-tile ${w.circled.includes(index+1)?"circled":""}">${ch}</span>`).join(""); } });
@@ -2529,9 +2543,9 @@ function render(){
 }
 function checkWord(i){
   if(puzzleCompleted || solved.has(i))return;
-  const playerName=$("nickname").value.trim();
-  if(!playerName){$("finalFeedback").textContent="Please enter your name in Player details before submitting answers."; $("finalFeedback").className="feedback error"; $("nickname").focus(); return;}
-  localStorage.setItem("wordwitPlayerName",playerName);
+  if(!requireRegisteredProfile()) return;
+  startGameClock();
+  const playerName=getMemberProfile().name;
   attempts++;
   const val=norm($("entry"+i).value),w=activePuzzle.words[i];
   if(val!==w.answer){$("feedback"+i).textContent="Not quite. Try rearranging the letters."; $("feedback"+i).className="word-feedback error";return;}
@@ -2573,8 +2587,9 @@ function updateBank(){
 }
 async function checkFinal(){
   if(puzzleCompleted)return;
-  const playerName=$("nickname").value.trim();
-  if(!playerName){$("finalFeedback").textContent="Please enter your name in Player details to save your result."; $("finalFeedback").className="feedback error"; $("nickname").focus(); return;}
+  if(!requireRegisteredProfile()) return;
+  startGameClock();
+  const playerName=getMemberProfile().name;
   const guess=norm($("finalAnswer").value),target=norm(activePuzzle.finalAnswer);
   if(solved.size!==4)return;
   attempts++;
@@ -2607,7 +2622,7 @@ async function saveResult(playerName,seconds,finalAnswerRevealed){
   const baseScore=scoring.baseScore;
   const finalScore=scoring.score;
   const payload={
-    playerName, puzzleDate:activePuzzle.date, puzzleTitle:activePuzzle.title,
+    playerName, playerEmail:getMemberProfile()?.email || "", puzzleDate:activePuzzle.date, puzzleTitle:activePuzzle.title,
     completedAt:new Date().toISOString(), elapsedSeconds:seconds, attempts,
     wordsSolved:solved.size, cluesRevealed:clueCount, wordsRevealed:wordRevealCount,
     finalAnswerRevealed:!!finalAnswerRevealed, baseScore, score:finalScore, finalAnswerCorrect:true
@@ -2633,49 +2648,48 @@ async function saveResult(playerName,seconds,finalAnswerRevealed){
 
 function reset(){
   if(puzzleCompleted)return;
-  solved.clear();revealedWords.forEach(i=>solved.add(i));attempts=0;resultSaved=false;startTime=Date.now();$("finalAnswer").value="";$("finalFeedback").textContent="";$("finalFeedback").className="feedback";
+  solved.clear();revealedWords.forEach(i=>solved.add(i));attempts=0;resultSaved=false;startTime=Date.now();timerStarted=false;$("finalAnswer").value="";$("finalFeedback").textContent="";$("finalFeedback").className="feedback";
   $("solutionBox").classList.toggle("show",solutionUnlocked());
   $("solutionBox").innerHTML=solutionUnlocked()?`<strong>Yesterday's solution: ${activePuzzle.finalAnswer}</strong>`:"";
   render();
 }
-function loadPlayerStats(){
+async function loadPlayerStats(){
   const url=GOOGLE_SHEETS_WEB_APP_URL;
-  if(!url.startsWith("https://script.google.com/"))return;
-  const playerName=$("nickname").value.trim() || localStorage.getItem("wordwitPlayerName") || "";
+  if(!url.startsWith("https://script.google.com/")) return;
+  const member=getMemberProfile();
+  const playerName=member?.name || "";
+  let playerEmailHash="";
+  if(member?.email && window.crypto?.subtle){
+    const digest=await window.crypto.subtle.digest("SHA-256",new TextEncoder().encode(member.email.trim().toLowerCase()));
+    playerEmailHash=Array.from(new Uint8Array(digest)).map(b=>b.toString(16).padStart(2,"0")).join("");
+  }
   const callbackName="wordwitStatsCallback";
   window[callbackName]=data=>{
     try{
       renderAnnualCelebration(data.annualWinners2026 || []);
-      $("yesterdayWinner").textContent=data.yesterdayWinner?.playerName || "No winner yet";
-      $("yesterdayWinnerTime").textContent=data.yesterdayWinner
-        ? (data.yesterdayWinner.score+" points · "+data.yesterdayWinner.elapsedSeconds+" sec · "+data.yesterdayWinner.wordsRevealed+" word reveals · "+data.yesterdayWinner.cluesRevealed+" clues")
-        : "No eligible completed result for yesterday";
-      $("totalPoints").textContent=Number(data.player?.totalPoints||0).toLocaleString("en-IN");
-      $("gamesCompleted").textContent=Number(data.player?.gamesCompleted||0).toLocaleString("en-IN");
-      $("personalBest").textContent=data.player?.personalBest==null?"—":Number(data.player.personalBest).toLocaleString("en-IN");
-      const list=data.leaderboard||[];
-      const player=data.player||{};
-      const playerName=$("nickname").value.trim() || localStorage.getItem("wordwitPlayerName") || "";
-      const top=list.slice(0,2);
-      let html=top.length ? top.map((x,i)=>`<div class="leader-row"><div class="leader-rank">${i+1}</div><div class="leader-name">${escapeHtml(x.playerName)}</div><div class="leader-points">${Number(x.totalPoints||0).toLocaleString("en-IN")} pts</div></div>`).join("") : `<div class="leader-empty">The champions' table will appear after the first completed games.</div>`;
-      if(playerName){
-        const rank=Number(player.rank||0);
-        const points=Number(player.totalPoints||0);
-        const isTopTwo=rank>0 && rank<=2;
-        html+=`<div class="leader-you"><div class="leader-you-label">YOUR POSITION</div><div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><strong>${rank>0?"Rank #"+rank:"Not ranked yet"} · ${escapeHtml(playerName)}</strong><strong>${points.toLocaleString("en-IN")} pts</strong></div><div class="small-muted" style="margin-top:5px">${Number(player.gamesCompleted||0)>0?(isTopTwo?"You're among today's displayed all-time leaders!":"Keep playing to climb the leaderboard."):"Complete your first puzzle to earn points and establish your ranking."}</div></div>`;
-      }else{
-        html+=`<div class="leader-you"><div class="leader-you-label">YOUR POSITION</div><div class="small-muted">Enter your display name in Player details to see your rank and points here.</div></div>`;
+      const p=data.player||{};
+      if(member){
+        $("wwMemberName").textContent=member.name;
+        $("wwMemberHint").textContent="Your personal progress at a glance.";
+        $("wwMemberRank").textContent=p.rank ? "#"+p.rank : "—";
+        $("wwMemberGames").textContent=Number(p.gamesCompleted||0).toLocaleString("en-IN");
+        $("wwMemberWins").textContent=Number(p.wins||0).toLocaleString("en-IN");
+        $("wwMemberPoints").textContent=Number(p.totalPoints||0).toLocaleString("en-IN");
+      } else {
+        $("wwMemberName").textContent="Your place in the WordWit community";
+        $("wwMemberHint").textContent="Register free with your email to see your rank, games and daily wins.";
+        $("wwMemberRank").textContent="—"; $("wwMemberGames").textContent="0"; $("wwMemberWins").textContent="0"; $("wwMemberPoints").textContent="0";
       }
-      $("leaderboardContent").innerHTML=html;
-      $("statsStatus").textContent="Showing the top two players and your personal position.";
-    }catch(err){$("statsStatus").textContent="Could not display the scorecard right now.";}
+      $("subscriptionStatus").textContent=member ? "Your profile is saved on this device. Welcome back, "+member.name+"." : "Create your free profile to join the daily challenge and track your progress.";
+    }catch(err){ $("subscriptionStatus").textContent="Your player profile is temporarily unavailable."; }
     delete window[callbackName];
   };
   const script=document.createElement("script");
-  script.src=url+"?action=stats&callback="+callbackName+"&puzzleDate="+encodeURIComponent(activePuzzle.date)+"&playerName="+encodeURIComponent(playerName)+"&_="+Date.now();
-  script.onerror=()=>{$("statsStatus").textContent="Scorecard temporarily unavailable. Your game can still be played."; if (todayISO() >= "2027-01-01" && todayISO() <= "2027-01-07") $("ww2026Winners").textContent="Champions could not be loaded. Please refresh shortly."; delete window[callbackName];};
+  script.src=url+"?action=stats&callback="+callbackName+"&puzzleDate="+encodeURIComponent(activePuzzle.date)+"&playerName="+encodeURIComponent(playerName)+"&playerEmailHash="+encodeURIComponent(playerEmailHash)+"&_="+Date.now();
+  script.onerror=()=>{ $("subscriptionStatus").textContent="Player stats are temporarily unavailable. Please refresh shortly."; delete window[callbackName]; };
   document.body.appendChild(script);
 }
+
 function escapeHtml(value){
   return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 }
@@ -2696,31 +2710,30 @@ function postWordWitAction(payload){
 }
 async function subscribeToWordWit(){
   const name=$("nickname").value.trim();
-  const email=$("subscriberEmail").value.trim();
+  const email=$("subscriberEmail").value.trim().toLowerCase();
   const whatsapp=$("subscriberWhatsApp").value.trim();
-  if(!name){$("subscriptionStatus").textContent="Please enter your display name first.";$("nickname").focus();return;}
-  if(!email&&!whatsapp){$("subscriptionStatus").textContent="Enter an email address, a WhatsApp number, or both.";return;}
-  if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){$("subscriptionStatus").textContent="Please check the email address.";return;}
+  if(!name){$("subscriptionStatus").textContent="Please enter your display name.";$("nickname").focus();return;}
+  if(!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){$("subscriptionStatus").textContent="A valid email address is required for your WordWit profile.";$("subscriberEmail").focus();return;}
   const digits=whatsapp.replace(/\D/g,"");
-  if(whatsapp&&(digits.length<8||digits.length>15)){$("subscriptionStatus").textContent="Please enter a valid WhatsApp number with country code.";return;}
-  if(!$("subscriptionConsent").checked){$("subscriptionStatus").textContent="Please tick the consent box before subscribing.";return;}
-  if(!GOOGLE_SHEETS_WEB_APP_URL.startsWith("https://script.google.com/")){$("subscriptionStatus").textContent="Subscription service is not connected yet.";return;}
-  const payload={action:"subscribe",playerName:name,email,whatsapp,consent:true,source:"WordWit website"};
-  $("subscribeButton").disabled=true;
-  $("subscriptionStatus").textContent="Submitting your subscription…";
+  if(whatsapp&&(digits.length<8||digits.length>15)){$("subscriptionStatus").textContent="Please enter a valid WhatsApp number with country code, or leave it blank.";$("subscriberWhatsApp").focus();return;}
+  if(!GOOGLE_SHEETS_WEB_APP_URL.startsWith("https://script.google.com/")){$("subscriptionStatus").textContent="Registration service is not connected yet.";return;}
+  const payload={action:"subscribe",playerName:name,email,whatsapp,marketingConsent:$("subscriptionConsent").checked,source:"WordWit website"};
+  $("subscribeButton").disabled=true; $("subscriptionStatus").textContent="Creating your WordWit profile…";
   try{
     await postWordWitAction(payload);
+    const profile={name,email,whatsapp,registeredAt:new Date().toISOString()};
+    localStorage.setItem("wordwitMemberProfile",JSON.stringify(profile));
     localStorage.setItem("wordwitPlayerName",name);
-    $("welcomeMessage").textContent="Welcome back, "+name+"!";
-    $("subscriptionStatus").textContent="Your WordWit registration request has been submitted. Welcome! We will keep you informed about the ZenPoints rewards launch. Your display name is remembered on this browser.";
-    $("subscriptionConsent").checked=false;
-  }catch(err){$("subscriptionStatus").textContent="Could not submit right now. Please try again later.";}
+    $("subscriptionStatus").textContent="Your profile request has been sent. You can now play and track your WordWit progress on this device.";
+    loadPlayerStats();
+  }catch(err){$("subscriptionStatus").textContent="Could not register right now. Please try again.";}
   finally{$("subscribeButton").disabled=false;}
 }
+
 async function unsubscribeFromWordWit(){
   const email=$("subscriberEmail").value.trim();
   const whatsapp=$("subscriberWhatsApp").value.trim();
-  if(!email&&!whatsapp){$("subscriptionStatus").textContent="Enter the email address or WhatsApp number used for subscription.";return;}
+  if(!email){$("subscriptionStatus").textContent="Enter the registered email address to unsubscribe.";return;}
   try{
     await postWordWitAction({action:"unsubscribe",email,whatsapp});
     $("subscriptionStatus").textContent="Your request has been sent. Please allow the contact list to be updated.";
