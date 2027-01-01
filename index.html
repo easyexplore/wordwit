@@ -83,6 +83,21 @@ h1{font-size:clamp(30px,5vw,46px);line-height:1.08;letter-spacing:-1.5px;margin:
 .reveal-final{border:1px solid #e6b5b5;background:#fff1f1;color:#9b3030}
 @media(max-width:620px){.dashboard-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:620px){.word-grid{grid-template-columns:1fr}.content{padding:15px}.panel-head{padding:14px 16px}.below{grid-template-columns:1fr}.scramble{font-size:22px}.cartoon{gap:10px}.cartoon-emoji{font-size:52px}}
+
+/* Compact 2026 champions banner and post-celebration quote strip */
+.ww-honour{max-width:900px;margin:0 auto 15px;padding:10px 14px;border:1px solid #e7d49a;border-radius:14px;background:linear-gradient(110deg,#fff8e5,#fffdf7);color:#49370c}
+.ww-honour-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:7px}
+.ww-honour-title{font-size:13px;font-weight:900;color:#6d4b06}
+.ww-honour-sub{font-size:10px;color:#806b3c}
+.ww-winners{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.ww-winner{display:flex;align-items:center;gap:7px;min-width:0;padding:6px 8px;border:1px solid #efe2bd;border-radius:9px;background:#fffdf8}
+.ww-medal{font-size:17px;flex:0 0 auto}
+.ww-winner-name{font-size:11px;font-weight:850;overflow-wrap:anywhere;color:#49370c}
+.ww-winner-rank{font-size:9px;color:#8a754a;display:block;font-weight:700}
+.ww-quote{display:none;max-width:900px;margin:0 auto 15px;padding:9px 13px;border:1px solid #e2e8f0;border-radius:12px;background:#fff;color:#43536a;text-align:center;font-size:12px}
+.ww-quote-mark{color:#b17b12;font-size:17px;font-weight:900;margin-right:5px}
+@media(max-width:520px){.ww-honour{padding:9px 10px}.ww-winners{gap:5px}.ww-winner{padding:6px 5px;gap:4px}.ww-winner-name{font-size:10px}.ww-medal{font-size:14px}.ww-honour-sub{display:none}}
+
 </style>
 </head>
 <body>
@@ -93,6 +108,17 @@ h1{font-size:clamp(30px,5vw,46px);line-height:1.08;letter-spacing:-1.5px;margin:
   </div>
 </header>
 <main>
+
+  <section class="ww-honour" id="ww2026Honour" aria-label="WordWit 2026 annual winners">
+    <div class="ww-honour-head">
+      <div class="ww-honour-title">🏆 Celebrating our 2026 WordWit champions</div>
+      <div class="ww-honour-sub">Consistency • Patience • Greatness</div>
+    </div>
+    <div class="ww-winners" id="ww2026Winners"></div>
+  </section>
+  <div class="ww-quote" id="wwMotivationQuote" aria-live="polite">
+    <span class="ww-quote-mark">“</span><span id="wwQuoteText"></span>
+  </div>
   <section class="intro">
     <div class="eyebrow">A little wit goes a long way</div>
     <h1>Ready to jumble your brain?</h1>
@@ -105,7 +131,7 @@ h1{font-size:clamp(30px,5vw,46px);line-height:1.08;letter-spacing:-1.5px;margin:
     </div>
     <div class="content">
       <div class="dashboard-grid">
-        <div class="stat-card"><div class="stat-label">Yesterday's winner</div><div class="stat-value" id="yesterdayWinner">Loading…</div><div class="stat-sub" id="yesterdayWinnerTime">Fastest correct solver</div></div>
+        <div class="stat-card"><div class="stat-label">Yesterday's winner</div><div class="stat-value" id="yesterdayWinner">Loading…</div><div class="stat-sub" id="yesterdayWinnerTime">Highest adjusted score</div></div>
         <div class="stat-card"><div class="stat-label">Your total points</div><div class="stat-value" id="totalPoints">—</div><div class="stat-sub">Cumulative score</div></div>
         <div class="stat-card"><div class="stat-label">Games completed</div><div class="stat-value" id="gamesCompleted">—</div><div class="stat-sub">Completed puzzles</div></div>
         <div class="stat-card"><div class="stat-label">Personal best</div><div class="stat-value" id="personalBest">—</div><div class="stat-sub">Highest final score</div></div>
@@ -135,21 +161,21 @@ h1{font-size:clamp(30px,5vw,46px);line-height:1.08;letter-spacing:-1.5px;margin:
       <div class="status" id="puzzleStatus">DAILY CHALLENGE</div>
     </div>
     <div class="content">
-      <div class="instructions"><div class="bulb">💡</div><p><strong>How to play:</strong> Enter the correct word for each jumble. One circled letter from each solved word forms a final word. The letters are shuffled in the letter bank. Reveal a clue for a 5% deduction. Revealing a word earns only 10% of that word’s points. Revealing the final answer earns only 5% of its points.</p></div>
+      <div class="instructions"><div class="bulb">💡</div><p><strong>How to play:</strong> Enter the correct word for each jumble. One circled letter from each solved word forms a final word. The letters are shuffled in the letter bank. Each clue costs 20 points. Revealing a word costs 90% of that word’s 150 points. Revealing the final answer costs 95% of its 100 points. Faster independent solving earns more points; revealing all four words makes you ineligible for the daily winner.</p></div>
       <div class="word-grid" id="wordGrid"></div>
 
       <div class="clue-section">
         <h2 class="clue-title">Final puzzle clue</h2>
         <div class="cartoon">
           <div class="cartoon-emoji" id="cartoonEmoji" aria-hidden="true">🧠💭</div>
-          <div class="cartoon-copy"><strong id="cartoonTitle">A tricky thought!</strong><button class="clue-reveal" id="finalClueButton" type="button">Reveal final clue (−5%)</button><span id="cartoonClue" class="word-clue" hidden></span></div>
+          <div class="cartoon-copy"><strong id="cartoonTitle">A tricky thought!</strong><button class="clue-reveal" id="finalClueButton" type="button">Reveal final clue (−20 points)</button><span id="cartoonClue" class="word-clue" hidden></span></div>
         </div>
         <div class="collect">
           <div class="collect-head"><strong>YOUR CIRCLED LETTERS</strong><span class="small-muted" id="letterCount">0 collected</span></div>
           <div class="letter-bank" id="letterBank"></div>
         </div>
         <div class="final-section">
-          <div class="clue-status" id="cluePenaltyStatus">Clues revealed: 0 of 5 · Score deduction: 0%</div>
+          <div class="clue-status" id="cluePenaltyStatus">Clues revealed: 0 of 5 · Deduction: 0 points</div>
           <label class="clue-title" for="finalAnswer">Enter the final word</label>
           <input class="final-input" id="finalAnswer" autocomplete="off" placeholder="TYPE YOUR ANSWER HERE" disabled>
           <div class="action-row">
@@ -2247,7 +2273,7 @@ const FUTURE_PUZZLES = [
       {"answer":"INTELLIGENCE","clue":"The ability to learn, understand and solve problems."},
       {"answer":"LEARNING","clue":"The process of acquiring knowledge or skills."},
       {"answer":"LEADERSHIP","clue":"The ability to guide or influence others."}
-   ]
+    ]
   }
 ];
 function makePuzzleScramble(word, date, index){
@@ -2275,9 +2301,61 @@ const wordwitDate = () => {
   return effective.toISOString().slice(0,10);
 };
 const todayISO = wordwitDate;
+
+// The annual winners banner runs for the first seven days of 2027.
+// From 8 January onward, it is replaced by a compact daily motivational quote.
+const ANNUAL_WINNERS_2026 = [
+  { rank: "2026 Champion", name: "ADD CHAMPION NAME", medal: "🥇" },
+  { rank: "Runner-up", name: "ADD RUNNER-UP NAME", medal: "🥈" },
+  { rank: "Third place", name: "ADD THIRD-PLACE NAME", medal: "🥉" }
+];
+const WORDWIT_QUOTES = [
+  "Greatness is built one small, consistent effort at a time.",
+  "Patience turns practice into progress; consistency turns progress into achievement.",
+  "A little progress every day adds up to remarkable results.",
+  "Stay curious, keep practising, and trust the work you put in.",
+  "Success is rarely one big leap; it is many small steps taken faithfully.",
+  "Do not rush the result. Build the habit, and let the results follow.",
+  "Persistence is continuing with purpose, even when progress feels slow.",
+  "Every challenge solved makes the next one easier. Keep going."
+];
+function renderAnnualCelebration(){
+  const today = todayISO();
+  const honour = $("ww2026Honour");
+  const quoteBox = $("wwMotivationQuote");
+  if (!honour || !quoteBox) return;
+  if (today >= "2027-01-01" && today <= "2027-01-07") {
+    honour.style.display = "block";
+    quoteBox.style.display = "none";
+    $("ww2026Winners").replaceChildren(...ANNUAL_WINNERS_2026.map(w => {
+      const card = document.createElement("div"); card.className = "ww-winner";
+      const medal = document.createElement("span"); medal.className = "ww-medal"; medal.textContent = w.medal;
+      const details = document.createElement("span");
+      const rank = document.createElement("span"); rank.className = "ww-winner-rank"; rank.textContent = w.rank;
+      const name = document.createElement("span"); name.className = "ww-winner-name"; name.textContent = w.name;
+      details.append(rank, name); card.append(medal, details); return card;
+    }));
+  } else if (today >= "2027-01-08") {
+    honour.style.display = "none";
+    quoteBox.style.display = "block";
+    const start = Date.UTC(2027, 0, 8);
+    const current = Date.UTC(Number(today.slice(0,4)), Number(today.slice(5,7))-1, Number(today.slice(8,10)));
+    const dayNumber = Math.floor((current - start) / 86400000);
+    $("wwQuoteText").textContent = WORDWIT_QUOTES[((dayNumber % WORDWIT_QUOTES.length) + WORDWIT_QUOTES.length) % WORDWIT_QUOTES.length];
+  } else {
+    honour.style.display = "none";
+    quoteBox.style.display = "none";
+  }
+}
+
 const orderedPuzzles = [...PUZZLES, ...FUTURE_PUZZLES].sort((a,b)=>a.date.localeCompare(b.date));
 const activePuzzle = orderedPuzzles.filter(p=>p.date<=todayISO()).slice(-1)[0] || orderedPuzzles[0];
-const previousPuzzle = orderedPuzzles.filter(p=>p.date<activePuzzle.date && p.solutionDate<=todayISO()).slice(-1)[0] || null;
+const previousPuzzleDate = new Date(Date.UTC(
+  Number(activePuzzle.date.slice(0,4)),
+  Number(activePuzzle.date.slice(5,7))-1,
+  Number(activePuzzle.date.slice(8,10))-1
+)).toISOString().slice(0,10);
+const previousPuzzle = orderedPuzzles.find(p=>p.date===previousPuzzleDate && p.solutionDate<=todayISO()) || null;
 const solved = new Set();
 const revealedClues = new Set();
 const revealedWords = new Set();
@@ -2299,9 +2377,9 @@ function saveRevealedClues(){
   localStorage.setItem(clueStorageKey(),JSON.stringify([...revealedClues]));
   localStorage.setItem(wordRevealStorageKey(),JSON.stringify([...revealedWords]));
 }
-function cluePenaltyPercent(){return Math.min(25,revealedClues.size*5);}
+function cluePenaltyPoints(){return revealedClues.size*20;}
 function updateCluePenalty(){
-  $("cluePenaltyStatus").textContent="Clues revealed: "+revealedClues.size+" of 5 · Clue deduction: "+cluePenaltyPercent()+"% · Words revealed: "+revealedWords.size+" of 4";
+  $("cluePenaltyStatus").textContent="Clues revealed: "+revealedClues.size+" of 5 · Deduction: "+cluePenaltyPoints()+" points · Words revealed: "+revealedWords.size+" of 4";
 }
 function revealClue(id){
   const key=String(id);
@@ -2325,7 +2403,7 @@ function restoreClueButtons(){
   for(let i=0;i<4;i++){
     const shown=revealedClues.has(String(i));
     if($("clueText"+i))$("clueText"+i).hidden=!shown;
-    if($("clueBtn"+i)){ $("clueBtn"+i).disabled=shown; $("clueBtn"+i).textContent=shown?"Clue revealed":"Reveal clue (−5%)"; }
+    if($("clueBtn"+i)){ $("clueBtn"+i).disabled=shown; $("clueBtn"+i).textContent=shown?"Clue revealed":"Reveal clue (−20 points)"; }
   }
   for(let i=0;i<4;i++){
     const revealed=revealedWords.has(i);
@@ -2334,12 +2412,12 @@ function restoreClueButtons(){
   const finalShown=revealedClues.has("final");
   $("cartoonClue").hidden=!finalShown;
   $("finalClueButton").disabled=finalShown;
-  $("finalClueButton").textContent=finalShown?"Final clue revealed":"Reveal final clue (−5%)";
+  $("finalClueButton").textContent=finalShown?"Final clue revealed":"Reveal final clue (−20 points)";
   updateCluePenalty();
 }
 function revealWord(i){
   if(puzzleCompleted || solved.has(i))return;
-  if(!confirm("Reveal the correct word? You will earn only 10% of the points allocated to this word (a 90% deduction on this word)."))return;
+  if(!confirm("Reveal the correct word? This deducts 90% of this word's 150-point allocation (you retain 15 points). Revealing all four words makes you ineligible for the daily winner."))return;
   const playerName=$("nickname").value.trim();
   if(!playerName){$("finalFeedback").textContent="Please enter your name in Player details first.";$("finalFeedback").className="feedback error";$("nickname").focus();return;}
   localStorage.setItem("wordwitPlayerName",playerName);
@@ -2358,7 +2436,7 @@ function revealFinalAnswer(){
   if(puzzleCompleted || solved.size!==4)return;
   const playerName=$("nickname").value.trim();
   if(!playerName){$("finalFeedback").textContent="Please enter your name in Player details before completing the puzzle.";$("finalFeedback").className="feedback error";$("nickname").focus();return;}
-  if(!confirm("Reveal the final answer? You will earn only 5% of the points allocated to the final answer (a 95% deduction on that part). Your puzzle will be completed."))return;
+  if(!confirm("Reveal the final answer? You will retain only 5 of the 100 final-answer points. Your puzzle will be completed."))return;
   completePuzzle(playerName,true);
 }
 function completePuzzle(playerName, finalAnswerRevealed){
@@ -2393,7 +2471,7 @@ function render(){
     const card=document.createElement("div");card.className="word-card";card.id="card"+i;
     card.innerHTML=`<div class="word-top"><span class="word-number">WORD ${i+1}</span><span class="word-length">${w.answer.length} LETTERS</span></div>
       <div class="scramble">${w.scramble}</div>
-      <div class="clue-control"><button class="clue-reveal" id="clueBtn${i}" type="button">Reveal clue (−5%)</button><div class="word-clue" id="clueText${i}" hidden>💡 ${w.clue || "Unscramble the letters."}</div></div>
+      <div class="clue-control"><button class="clue-reveal" id="clueBtn${i}" type="button">Reveal clue (−20 points)</button><div class="word-clue" id="clueText${i}" hidden>💡 ${w.clue || "Unscramble the letters."}</div></div>
       <div class="word-entry"><input id="entry${i}" maxlength="16" placeholder="Your answer" aria-label="Answer for word ${i+1}" autocomplete="off"><button class="check-word" id="check${i}">CHECK</button></div>
       <button class="word-reveal" id="revealWord${i}" type="button">Reveal word (−90% of this word’s points)</button>
       <div class="word-feedback" id="feedback${i}" aria-live="polite">Unscramble this word.</div><div class="solved-letters" id="tiles${i}"></div>`;
@@ -2498,30 +2576,34 @@ async function checkFinal(){
     $("finalFeedback").className="feedback error";
   }
 }
-function calculateBaseScore(seconds,attemptCount){
-  return Math.max(0,Math.round(1000-(seconds*2)-((attemptCount-5)*10)));
-}
-function calculateFinalScore(seconds,attemptCount,clueCount,wordRevealCount,finalAnswerRevealed){
-  const base=calculateBaseScore(seconds,attemptCount);
-  const wordPoints=base*0.20*((4-wordRevealCount)+(wordRevealCount*0.10));
-  const finalPoints=base*0.20*(finalAnswerRevealed?0.05:1);
-  const clueDeduction=base*(Math.min(25,clueCount*5)/100);
-  return Math.max(0,Math.round(wordPoints+finalPoints-clueDeduction));
+function calculateWordWitScore(seconds,attemptCount,clueCount,wordRevealCount,finalAnswerRevealed){
+  const wordAllocation=150;
+  const independentWords=Math.max(0,4-wordRevealCount);
+  const wordPoints=independentWords*wordAllocation+wordRevealCount*wordAllocation*0.10;
+  const finalPoints=finalAnswerRevealed?5:100;
+  const timePoints=Math.round(300*Math.max(0,1-(Math.max(0,seconds)/1800)));
+  const expectedSuccessfulAttempts=(4-wordRevealCount)+1;
+  const wrongAttempts=Math.max(0,Math.round(attemptCount)-expectedSuccessfulAttempts);
+  const wrongAttemptDeduction=wrongAttempts*5;
+  const clueDeduction=Math.max(0,Math.round(clueCount))*20;
+  const score=Math.max(0,Math.round(wordPoints+finalPoints+timePoints-clueDeduction-wrongAttemptDeduction));
+  return {score,baseScore:700+timePoints,wordPoints,finalPoints,timePoints,clueDeduction,wrongAttempts,wrongAttemptDeduction};
 }
 async function saveResult(playerName,seconds,finalAnswerRevealed){
   if(resultSaved)return;
   resultSaved=true;
-  const baseScore=calculateBaseScore(seconds,attempts);
   const clueCount=revealedClues.size;
   const wordRevealCount=revealedWords.size;
-  const finalScore=calculateFinalScore(seconds,attempts,clueCount,wordRevealCount,finalAnswerRevealed);
+  const scoring=calculateWordWitScore(seconds,attempts,clueCount,wordRevealCount,finalAnswerRevealed);
+  const baseScore=scoring.baseScore;
+  const finalScore=scoring.score;
   const payload={
     playerName, puzzleDate:activePuzzle.date, puzzleTitle:activePuzzle.title,
     completedAt:new Date().toISOString(), elapsedSeconds:seconds, attempts,
     wordsSolved:solved.size, cluesRevealed:clueCount, wordsRevealed:wordRevealCount,
     finalAnswerRevealed:!!finalAnswerRevealed, baseScore, score:finalScore, finalAnswerCorrect:true
   };
-  $("finalFeedback").textContent="Base score: "+baseScore+" · Clue deduction: "+(Math.min(25,clueCount*5))+"% · Words revealed: "+wordRevealCount+" · Final score: "+finalScore+" points.";
+  $("finalFeedback").textContent="Word points: "+Math.round(scoring.wordPoints)+" · Final-answer points: "+scoring.finalPoints+" · Time points: "+scoring.timePoints+" · Clue deduction: −"+scoring.clueDeduction+" · Wrong-attempt deduction: −"+scoring.wrongAttemptDeduction+" · Final score: "+finalScore+" points.";
   $("finalFeedback").className="feedback success";
   if(!GOOGLE_SHEETS_WEB_APP_URL.startsWith("https://script.google.com/")){
     $("saveStatus").textContent="Demo mode: result shown, but Google Sheets logging is not connected yet.";
@@ -2556,8 +2638,8 @@ function loadPlayerStats(){
     try{
       $("yesterdayWinner").textContent=data.yesterdayWinner?.playerName || "No winner yet";
       $("yesterdayWinnerTime").textContent=data.yesterdayWinner
-        ? (data.yesterdayWinner.elapsedSeconds+" seconds · "+data.yesterdayWinner.score+" points")
-        : "No completed result for yesterday";
+        ? (data.yesterdayWinner.score+" points · "+data.yesterdayWinner.elapsedSeconds+" sec · "+data.yesterdayWinner.wordsRevealed+" word reveals · "+data.yesterdayWinner.cluesRevealed+" clues")
+        : "No eligible completed result for yesterday";
       $("totalPoints").textContent=Number(data.player?.totalPoints||0).toLocaleString("en-IN");
       $("gamesCompleted").textContent=Number(data.player?.gamesCompleted||0).toLocaleString("en-IN");
       $("personalBest").textContent=data.player?.personalBest==null?"—":Number(data.player.personalBest).toLocaleString("en-IN");
@@ -2642,6 +2724,7 @@ function sharePuzzle(){
 }
 $("subscribeButton").addEventListener("click",subscribeToWordWit);
 $("unsubscribeButton").addEventListener("click",unsubscribeFromWordWit);
+renderAnnualCelebration();
 render();
 // If the page stays open overnight, refresh automatically at the next 06:00 IST release.
 (function scheduleDailyRefresh(){
